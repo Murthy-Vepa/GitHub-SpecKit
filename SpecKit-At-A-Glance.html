@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
-  <title>GitHub SpecKit - At a Glance</title>
+  <title>GitHub SpecKit - In a Nutshell</title>
   <meta name="description" content="A comprehensive guide to GitHub SpecKit and Spec-Driven Development." />
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -20,7 +19,7 @@
       --border: #e2e8f0;
       --sidebar-bg: #ffffff;
       --sidebar-fg: #0f172a;
-      --code-bg: #f8fafc;
+      --code-bg: linear-gradient(90deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.12) 100%);
       --focus: #10b981;
       --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
       --shadow-md: 0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
@@ -36,7 +35,7 @@
       --border: #1f2937;
       --sidebar-bg: #0f172a;
       --sidebar-fg: #e5e7eb;
-      --code-bg: #111827;
+      --code-bg: linear-gradient(90deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.12) 100%);
       --focus: #34d399;
       --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
       --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
@@ -46,12 +45,19 @@
     
     /* Apply theme colors to Bootstrap elements */
     body { background-color: var(--bg); color: var(--fg); }
-    .navbar { background-color: var(--bg) !important; border-bottom: 2px solid var(--border) !important; box-shadow: var(--shadow-md) !important; }
-    .navbar-brand { color: var(--fg); font-weight: 700; letter-spacing: -0.5px; }
-    .navbar-toggler { border-color: var(--border) !important; }
-    .navbar-toggler:focus { box-shadow: none; outline: 2px dashed var(--focus); outline-offset: 2px; }
-    .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 30%27%3e%3cpath stroke=%27rgba%2815,%2023,%2042,%200.8%29%27 stroke-linecap=%27round%27 stroke-miterlimit=%2710%27 stroke-width=%272%27 d=%27M4 7h22M4 15h22M4 23h22%27/%3e%3c/svg%3e"); }
-    [data-theme="dark"] .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 30%27%3e%3cpath stroke=%27rgba%28229,%20231,%20235,%200.8%29%27 stroke-linecap=%27round%27 stroke-miterlimit=%2710%27 stroke-width=%272%27 d=%27M4 7h22M4 15h22M4 23h22%27/%3e%3c/svg%3e"); }
+    .navbar { background-color: var(--fg) !important; border-bottom: none !important; box-shadow: var(--shadow-md) !important; }
+    .navbar-brand { cursor: pointer; color: var(--bg) !important; font-weight: 600; letter-spacing: 0px; }
+    .navbar-toggler-icon { 
+      filter: invert(1);
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2896, 165, 250, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    [data-theme="dark"] .navbar { background-color: var(--sidebar-bg) !important; }
+    [data-theme="dark"] .navbar-brand { color: var(--accent) !important; }
+    [data-theme="dark"] .navbar-toggler-icon { 
+      filter: invert(0);
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    
     .btn-outline-secondary { border-color: var(--border) !important; color: var(--fg) !important; }
     .btn-outline-secondary:hover { background-color: var(--accent-light) !important; border-color: var(--accent) !important; color: var(--accent) !important; }
     
@@ -59,19 +65,20 @@
     nav.sidebar { background: var(--sidebar-bg); border-right: 1px solid var(--border) !important; overflow-y: auto; box-shadow: 2px 0 8px rgba(0,0,0,0.04); }
     [data-theme="dark"] nav.sidebar { background: rgba(255, 255, 255, 0.08); border-right-color: rgba(255, 255, 255, 0.2) !important; }
     
-    .menu-header { 
-      background: transparent; /*linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); 
-      */color: #000; 
+    .menu-header {  
+      background: var(--sidebar-bg);
       font-weight: bold; 
-      padding: 1.25rem 1.5rem; 
-      letter-spacing: 1.5px; 
-      text-transform: none; 
-      font-size: 0.9rem;
+      padding: 1.25rem 1.25rem; 
+      letter-spacing: 0px; 
+      font-size: 1rem;
       position: relative;
       overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--accent) 0 0px 8px;
+      color: var(--focus);
     }
     .menu-header::before {
-      content: '📑';
+      content: '';
       position: absolute;
       top: 0;
       left: -100%;
@@ -93,14 +100,15 @@
       opacity: 0.7;
     }
     [data-theme="dark"] .menu-header { 
-      background: transparent; /*linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%); 
-      */color: #e5e7eb;
+      background: transparent;
+      box-shadow: var(--accent) 0 1px 6px; 
+      color: #e5e7eb;
     }
     
     .toc { list-style: none; padding: 0; margin: 0; }
     .toc li { margin: 0; }
     .list-group-item { background: transparent; border-color: transparent; padding: 0; margin: 0.35rem 0.5rem; border-radius: 0.5rem; }
-    .list-group-item a { color: var(--fg); text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; border-left: 4px solid transparent; padding: 0.75rem 1rem; transition: all 0.2s ease; font-weight: 500; border-radius: 0 0.5rem 0.5rem 0; }
+    .list-group-item a { color: var(--fg); text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; border-left: 4px solid transparent; padding: 0.75rem 1rem; transition: all 0.2s ease; font-weight: 500; border-radius: 0; }
     .list-group-item a:hover { background: linear-gradient(90deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.12) 100%); border-left-color: var(--accent); color: var(--accent); }
     [data-theme="dark"] .list-group-item a:hover { background: rgba(96, 165, 250, 0.15); border-left-color: var(--accent); }
     .list-group-item a.active { background: linear-gradient(90deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.12) 100%); color: var(--accent); font-weight: 600; border-left-color: var(--accent); box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2); }
@@ -123,7 +131,7 @@
     section.active { display: block !important; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     
-    h1 { font-size: 2rem; font-weight: 700; margin: 1rem 0 0.25rem 0; letter-spacing: -0.5px; color: var(--fg); display: block; }
+    h1 { font-size: 2rem; font-weight: 700; margin: 1rem 0 0.25rem 0; letter-spacing: -0.5px; color: var(--fg); display: block; border: none; }
     h2 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 0.75rem 0; color: var(--fg); border-bottom: 2px solid var(--accent-light); padding-bottom: 0.5rem; }
     h3 { font-size: 1.1rem; color: var(--accent); font-weight: 600; margin: 1rem 0 0.5rem 0; }
     p { margin: 1rem 0; line-height: 1.65; color: var(--fg); }
@@ -148,12 +156,15 @@
     [data-theme="dark"] .table-striped tbody tr:hover { background-color: rgba(96, 165, 250, 0.1); }
     
     /* Controls/Pagination */
-    .controls { position: fixed; bottom: 0px; right: 50px; width: auto; z-index: 1000; background: transparent; display: flex; align-items: center; justify-content: center; gap: 0rem; padding: 0; min-height: 40px; }
+    .controls { opacity: 0.4; position: fixed; bottom: 5px; right: 30px; width: auto; z-index: 1000; background: transparent; display: flex; align-items: center; justify-content: center; gap: 0rem; padding: 0; min-height: 40px; }
     @media (max-width: 991px) {
-      .controls { bottom: 10px; right: 50px; }
+      .controls { bottom: 5px; right: 30px; }
+      .menu-header { color: var(--focus); }
     }
+    .controls:hover { opacity: 1; }
+    
     .page-indicator { color: var(--accent); font-weight: 600; font-size: 0.875rem; }
-    .btn-group .btn { margin: 0; background: var(--gradient); color: white; border-color: var(--accent); }
+    .btn-group .btn { margin: 0px 2px; padding: 0.2rem 0.5rem; background: var(--accent); color: white; border-color: var(--accent); font-size: 1rem; font-weight: bold; }
     .btn-group .btn:hover { background: var(--accent); }
     .btn-group .btn + .btn { margin-left: -1px; }
     
@@ -183,6 +194,7 @@
       align-items: center;
       justify-content: center;
       overflow: visible;
+      position: relative;
     }
     .mermaid.rendered {
       min-height: auto;
@@ -191,9 +203,26 @@
       max-width: 100%;
       height: auto;
       min-height: 300px;
+      transition: transform 0.3s ease;
+      transform-origin: center center;
+    }
+    .mermaid.zoomed {
+      overflow: auto;
+      cursor: grab;
+    }
+    .mermaid.zoomed:active {
+      cursor: grabbing;
     }
     .mermaid svg text {
       font-size: 14px !important;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+    }
+    
+    /* Mermaid title styling */
+    .mermaid svg text, .diagram-modal-content svg text {
+      font-size: 1rem !important;
+      font-weight: bold !important;
+      fill: var(--fg) !important;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
     }
 
@@ -210,6 +239,136 @@
       max-width: 100%;
       height: auto;
       display: inline-block;
+    }
+    
+    /* Zoom controls */
+    .zoom-controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 10;
+      opacity: 0.5;
+      transition: opacity 0.3s ease;
+    }
+    .mermaid:hover .zoom-controls {
+      opacity: 1;
+    }
+    .zoom-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 0.25rem;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      transition: all 0.2s ease;
+    }
+    .zoom-btn:hover {
+      background: #2563eb;
+      transform: scale(1.1);
+    }
+    [data-theme="dark"] .zoom-btn {
+      background: var(--accent);
+    }
+    [data-theme="dark"] .zoom-btn:hover {
+      background: #3b82f6;
+    }
+
+    /* Modal for diagram zoom */
+    .diagram-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .diagram-modal.active {
+      display: flex;
+    }
+    .diagram-modal-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: white;
+      border-radius: 0;
+      padding: 3rem 3rem 3rem 3rem;
+      overflow: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .diagram-modal-content svg {
+      max-width: 100%;
+      height: auto;
+    }
+    [data-theme="dark"] .diagram-modal-content {
+      background: #0f172a;
+    }
+    .modal-close {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: all 0.2s ease;
+      z-index: 10000;
+    }
+    .modal-close:hover {
+      background: #dc2626;
+      transform: scale(1.1);
+    }
+    .modal-zoom-controls {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      display: flex;
+      gap: 0.5rem;
+      z-index: 10000;
+      padding: 0rem;
+      border-radius: 0.4rem;
+    }
+    .modal-zoom-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 0.25rem;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      transition: all 0.2s ease;
+    }
+    .modal-zoom-btn:hover {
+      background: #2563eb;
+      transform: scale(1.1);
     }
     
     /* Utilities */
@@ -234,32 +393,50 @@
     html, body { height: 100%; margin: 0; }
     #appContainer { display: flex; flex-direction: column; height: calc(100vh - 60px); }
     #mainRow { flex: 1; overflow: hidden; display: flex; }
-    nav.sidebar { overflow-y: auto; max-height: 100%; position: relative; padding-bottom: 60px; }
+    nav.sidebar { overflow-y: auto; max-height: 100%; position: relative; padding-bottom: 50px; }
     #main { overflow: hidden; display: flex; flex-direction: column; height: 100%; -webkit-tap-highlight-color: transparent; outline: none; border: none; }
     #main:focus { outline: none; }
     .content { overflow-y: auto; flex: 1; width: 100%; min-height: 0; padding: 0rem 1rem 1rem 1rem; }
     
     /* Contact Info */
     .contact-info {
-      position: fixed;
-      bottom: 0.5rem;
-      left: 0.5rem;
+      font-weight: 400 !important;
       padding: 0.5rem 0.75rem;
       font-size: 0.75rem;
-      color: var(--fg);
-      background: var(--sidebar-bg);
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      opacity: 0.6;
-      z-index: 50;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      color: var(--accent-light);
+      margin: 0;
+      opacity: 0.5;
+      white-space: nowrap;
+      cursor: pointer;
     }
     .contact-info:hover {
-      opacity: 1;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      opacity: 0.9;
+      text-decoration: none;
     }
     @media (max-width: 991px) {
-      .contact-info { display: none; }
+      .navbar-brand {
+        font-size: 1rem !important;
+        flex: 1;
+      }
+      .contact-info {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.5rem;
+      }
+    }
+    @media (max-width: 576px) {
+      .navbar-brand {
+        font-size: 0.9rem !important;
+      }
+      .contact-info {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.4rem;
+      }
+    }
+
+    .list-style-none {
+      list-style: none;
+      padding: 0;
+      margin: 0;
     }
   </style>
   <!-- Mermaid.js for diagrams -->
@@ -267,11 +444,10 @@
   <script>
     // Initialize Mermaid with proper configuration
     document.addEventListener('DOMContentLoaded', function() {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      
+
       mermaid.initialize({
         startOnLoad: false,
-        theme: isDark ? 'base' : 'base',
+        theme: 'base',
         securityLevel: 'loose',
         logLevel: 'error',
         flowchart: {
@@ -307,10 +483,114 @@
           const { svg } = await mermaid.render('mermaid-diagram-' + i, code);
           diagram.innerHTML = svg;
           diagram.setAttribute('data-processed', 'true');
+          
+          // Add zoom controls
+          addZoomControls(diagram);
         } catch (error) {
           console.error('Mermaid rendering error for diagram ' + i + ':', error);
           diagram.innerHTML = '<div style="color: red; padding: 1rem; border: 2px solid red; border-radius: 0.5rem;">Error rendering diagram: ' + error.message + '</div>';
         }
+      }
+    }
+    
+    // Add zoom controls to mermaid diagrams
+    function addZoomControls(diagram) {
+      const controls = document.createElement('div');
+      controls.className = 'zoom-controls';
+      controls.innerHTML = `
+        <button class="zoom-btn" data-action="expand" title="Expand View">⛶</button>
+      `;
+      
+      diagram.style.position = 'relative';
+      diagram.insertBefore(controls, diagram.firstChild);
+      
+      // Expand to modal
+      controls.addEventListener('click', (e) => {
+        const btn = e.target.closest('.zoom-btn');
+        if (!btn) return;
+        
+        openDiagramModal(diagram);
+      });
+    }
+
+    // Open diagram in modal
+    function openDiagramModal(diagram) {
+      // Create modal if it doesn't exist
+      let modal = document.getElementById('diagram-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'diagram-modal';
+        modal.className = 'diagram-modal';
+        modal.innerHTML = `
+          <button class="modal-close" id="modal-close">×</button>
+          <div class="diagram-modal-content" id="modal-diagram-content"></div>
+          <div class="modal-zoom-controls">
+            <button class="modal-zoom-btn" data-action="zoom-in" title="Zoom In">+</button>
+            <button class="modal-zoom-btn" data-action="zoom-out" title="Zoom Out">−</button>
+            <button class="modal-zoom-btn" data-action="reset" title="Reset Zoom">⟲</button>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        
+        // Close modal handlers
+        modal.querySelector('#modal-close').addEventListener('click', closeDiagramModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeDiagramModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeDiagramModal();
+          }
+        });
+        
+        // Zoom controls in modal
+        let scale = 1;
+        let translateX = 0;
+        let translateY = 0;
+        
+        modal.querySelector('.modal-zoom-controls').addEventListener('click', (e) => {
+          const btn = e.target.closest('.modal-zoom-btn');
+          if (!btn) return;
+          
+          const action = btn.dataset.action;
+          const svg = modal.querySelector('svg');
+          if (!svg) return;
+          
+          if (action === 'zoom-in') {
+            scale = Math.min(scale + 0.1, 5);
+          } else if (action === 'zoom-out') {
+            scale = Math.max(scale - 0.1, 0.5);
+          } else if (action === 'reset') {
+            scale = 1;
+            translateX = 0;
+            translateY = 0;
+          }
+          
+          svg.style.transform = `scale(${scale}) translate(${translateX / scale}px, ${translateY / scale}px)`;
+        });
+      }
+      
+      // Clone diagram content
+      const svg = diagram.querySelector('svg');
+      if (svg) {
+        const content = modal.querySelector('#modal-diagram-content');
+        content.innerHTML = '';
+        const clonedSvg = svg.cloneNode(true);
+        clonedSvg.style.transform = 'scale(1)';
+        clonedSvg.style.maxWidth = '100%';
+        clonedSvg.style.height = 'auto';
+        content.appendChild(clonedSvg);
+      }
+      
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDiagramModal() {
+      const modal = document.getElementById('diagram-modal');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
       }
     }
     
@@ -353,28 +633,25 @@
   </script>
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg sticky-top border-bottom" aria-label="Top bar">
-    <div class="container-fluid">
-      <button class="navbar-toggler" id="toggleSidebar" type="button" aria-label="Toggle sidebar">
+  <nav class="navbar navbar-expand-lg sticky-top" aria-label="Top bar">
+    <div class="container-fluid d-flex align-items-center">
+      <button class="navbar-toggler me-2" id="toggleSidebar" type="button" aria-label="Toggle sidebar">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <span class="navbar-brand mb-0 h1">🌱 GitHub SpecKit - At a Glance</span>
-      <div class="ms-auto d-flex gap-2">
-        <button class="btn btn-outline-secondary btn-sm" id="themeToggle" aria-label="Toggle theme">🌗</button>
-      </div>
+      <span class="navbar-brand mb-0 h1 me-auto">🌱 GitHub SpecKit - In a Nutshell</span>
+      <span class="contact-info mb-0">🤝 Curated by Murthy Vepa</span>
     </div>      
   </nav>
 
   <div id="appContainer">
     <div class="row g-0" id="mainRow">
       <nav class="col-lg-3 border-end sidebar" id="sidebar" aria-label="Table of contents">
-        <div class="menu-header py-3 border-bottom">Contents</div>
-        <ul class="list-group list-group-flush toc" id="toc"></ul>        
+        <div class="menu-header py-3">Contents</div>
+        <ul class="list-group list-group-flush toc" id="toc"></ul>
       </nav>
 
       <main id="main" class="col-lg-9 d-flex flex-column" tabindex="-1">
         <div class="content" id="content">
-        <div class="contact-info">Murthy Vepa</div>
         <section id="what-is-speckit" role="article">
           <h1>What is SpecKit?</h1>
           <span class="badge">intro, overview</span>
@@ -389,7 +666,8 @@
           </ul>
 
           <div class="callout">
-            <strong>Core Principle:</strong> Specifications become <strong>first-class citizens</strong> in development, not just documentation that gets discarded after coding begins.
+            <strong>Core Principle</strong><br />
+            Specifications become <strong>first-class citizens</strong> in development, not just documentation that gets discarded after coding begins.
           </div>
 
           <h2>Problems Solved</h2>
@@ -411,8 +689,9 @@
             <li>🤝 Limited collaboration between humans and AI in development</li>
           </ul>
 
-          <h3>The Paradigm Shift</h3>
+          
           <div class="callout">
+            <p style="font-weight: bold; margin: 0;">The Paradigm Shift</p>
             <p style="color: #dc2626; font-weight: bold; margin: 0;">❌ Old Way: Specifications → Discard → Code → Ship</p>
             <p style="color: #16a34a; font-weight: bold; margin: 0;">✅ New Way: Specifications → Executable → Implementation → Ship</p>
           </div>
@@ -497,15 +776,22 @@
 
           <h2>Architecture Overview</h2>
           <div class="mermaid">
+---
+title: SpecKit Architecture
+---
 flowchart LR
+%%{init: {'themeVariables': { 'fontFamily': 'Segoe UI'}}}%%
     USER[**Developer/Product Owner**]
     CLI[**Specify CLI**]
     
     subgraph Repo[**Project Repo**]
-        CONFIG[**.github/ & .specify/ <br> Agents, Prompts, Templates**]
+        CONFIG[**.github/ & .specify/
+        Agents, Prompts, Templates**]
         CONST[**constitution/**]
         SPEC[**specs/**]
-        ARTIFACTS[**clarifications/ <br> plan/ <br> tasks/**]
+        ARTIFACTS[**clarifications/ 
+        plan/
+        tasks/**]
         CODE[**src/**]
     end
 
@@ -539,11 +825,213 @@ flowchart LR
 
           <h3>2. AI Agent Integration</h3>
           <ul>
-            <li>Supports 11+ AI coding assistants</li>
+            <li>Supports 18+ AI coding assistants</li>
             <li>Works with: GitHub Copilot, Claude Code, Cursor, Windsurf, Gemini CLI, Qoder CLI, IBM Bob, Jules, and more</li>
             <li>The CLI passes structured context to agents</li>
             <li>Agents return proposed changes for review</li>
           </ul>
+        </section>
+
+        <section id="installation" role="article">
+          <h1>Installation</h1>
+          <span class="badge">setup, prerequisites</span>          
+          <h2>Prerequisites</h2>
+          <ul>
+            <li>Python 3.11+ (Python 3.8+ minimum)</li>
+            <li>Git 2.20+</li>
+            <li>uv package manager (extremely fast Python package manager)</li>
+            <li>Supported AI coding agent</li>
+            <li>VS Code or Cursor (recommended)</li>
+          </ul>
+
+          <h3>Install uv (Windows PowerShell)</h3>
+          <pre><code><b>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</b></code></pre>
+
+          <h2>Option 1: Persistent Installation (Recommended)</h2>
+          <pre><code># Install globally with uv
+<b>uv tool install specify-cli --from git+https://github.com/github/spec-kit.git --native-tls</b>
+
+# Verify installation
+<b>specify version</b>
+
+GitHub Spec Kit - Spec-Driven Development Toolkit
+
+│         CLI Version    0.0.22
+│    Template Version    0.0.90
+│            Released    2025-12-04
+│
+│              Python    3.13.4
+│            Platform    Windows
+│        Architecture    AMD64
+│          OS Version    10.0.22631
+
+# Check system requirements
+<b>specify check</b>
+
+GitHub Spec Kit - Spec-Driven Development Toolkit
+
+│         CLI Version    0.0.22
+│    Template Version    0.0.90
+│            Released    2025-12-04
+│
+│              Python    3.13.4
+│            Platform    Windows
+│        Architecture    AMD64
+│          OS Version    10.0.22631
+
+          </code></pre>
+
+          <h2>Option 2: One-Time Usage</h2>
+          <pre><code># Run without installing
+<b>uvx --from git+https://github.com/github/spec-kit.git specify init my-project</b></code></pre>
+
+          <h2>Initialize a Project</h2>
+          <pre><code># Initialize with GitHub Copilot / Claude / Gemini
+<b>specify init demo-project --ai copilot | claude | gemini</b>
+
+# Initialize in current directory
+<b>specify init . --ai copilot | claude | gemini</b>
+
+# Skip git initialization
+<b>specify init demo-project --ai copilot --no-git</b>
+
+# Enable debug output
+<b>specify init demo-project --ai copilot --debug</b>
+
+# Force merge into current (non-empty) directory without confirmation
+<b>specify init . --force --ai copilot</b></code></pre>
+
+<h2>Configuration</h2>
+          <p>Specify your preferred AI agent during initialization:</p>
+          <pre><code># GitHub Copilot
+specify init my-project --ai copilot
+
+# Claude
+specify init my-project --ai claude
+
+# Cursor
+specify init my-project --ai cursor</code></pre>
+
+          <h2>Agent-Specific Features</h2>
+          <ul>
+            <li>🎯 <strong>Context Awareness</strong>: All agents receive project structure and artifact state</li>
+            <li>🔄 <strong>Workflow Continuity</strong>: Agents maintain conversation history across sessions</li>
+            <li>📝 <strong>Spec Interpretation</strong>: Natural language specs translated into actionable tasks</li>
+            <li>✅ <strong>Validation Support</strong>: Automated testing and verification workflows</li>
+          </ul>
+
+          <div class="callout">
+            <strong>💡 Tip:</strong> You can switch agents mid-project by updating your configuration. All artifacts remain compatible across agents.
+          </div>
+        </section>
+
+        <section id="workflow" role="article">
+          <h1>Development Workflow</h1>
+          <span class="badge">process, steps</span>
+          <p>The Spec-Driven Development workflow consists of seven structured steps that transform high-level specifications into executable code.</p>          
+            <table class="table table-striped">
+            <thead>
+              <tr>
+              <th>Step</th>
+              <th>Phase</th>
+              <th>Description</th>
+              <th>Key Activities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+              <td><strong>1</strong></td>
+              <td><strong>CONSTITUTE</strong></td>
+              <td>Define Project Vision</td>
+              <td>
+                <ul>
+                  <li>Vision Statement</li>
+                  <li>Core Objectives</li>
+                  <li>Target Audience</li>
+                </ul>
+              </td>
+              </tr>
+              <tr>
+              <td><strong>2</strong></td>
+              <td><strong>SPECIFY</strong></td>
+              <td>Detailed Requirements</td>
+              <td>
+                <ul>
+                <li>Functional Requirements</li>
+                <li>User Stories & Scenarios</li>
+                <li>Data Models</li>
+                <li>API Contracts</li>
+                <li>Generate Checklist (optional)</li>
+                </ul>
+              </td>
+              </tr>
+              <tr>
+              <td><strong>3</strong></td>
+              <td><strong>CLARIFY</strong></td>
+              <td>Resolve Ambiguities</td>
+              <td>
+                <ul>
+                <li>Ask Questions</li>
+                <li>Make Decisions</li>
+                <li>Document Tradeoffs</li>
+                </ul>                  
+              </td>
+              </tr>
+              <tr>
+              <td><strong>4</strong></td>
+              <td><strong>PLAN</strong></td>
+              <td>Create Implementation Plan</td>
+              <td>
+                <ul>
+                  <li>Technical Architecture</li>
+                  <li>Development Phases</li>
+                  <li>Tech Stack Selection</li>
+                  <li>Testing Strategy</li>
+                  <li>Risk Assessment</li>
+                </ul>
+              </td>
+              </tr>
+              <tr>
+              <td><strong>5</strong></td>
+              <td><strong>TASKS</strong></td>
+              <td>Break Down Work</td>
+              <td>
+                <ul>
+                <li>Actionable Tasks</li>
+                <li>Acceptance Criteria</li>
+                <li>Time Estimates</li>
+                </ul>
+              </td>
+              </tr>
+              <tr>
+              <td><strong>6</strong></td>
+              <td><strong>ANALYZE</strong></td>
+              <td>Evaluate & Validate</td>
+              <td>
+                <ul>
+                <li>Feasibility Check</li>
+                <li>Risk Assessment</li>
+                <li>Gap Analysis</li>
+                <li>Validate Against Checklist
+                  <em>→ If not approved, refine and return to PLAN</em></li>
+                </ul>
+              </td>
+              </tr>
+              <tr>
+              <td><strong>7</strong></td>
+              <td><strong>IMPLEMENT</strong></td>
+              <td>Build the Solution</td>
+              <td>
+                <ul>
+                  <li>Execute Tasks</li>
+                  <li>Write Code</li>
+                  <li>Test & Deploy</li>
+                  <li>Verify Checklist Completion</li>
+                </ul>
+              </td>
+              </tr>
+            </tbody>
+            </table>
 
           <h2>Slash Commands</h2>
           <span class="badge">commands, usage</span>
@@ -604,79 +1092,6 @@ flowchart LR
               </tr>
             </tbody>
           </table>
-        </section>
-
-        <section id="workflow" role="article">
-          <h1>Development Workflow</h1>
-          <span class="badge">process, steps</span>
-          <p>The <strong>7-Step Process</strong> that transforms specifications into working software:</p>
-
-          <div class="mermaid">
-flowchart TD
-%%{init: {'themeVariables': {'fontSize': '14', 'fontFamily': 'Segoe UI Semibold'}, 'flowchart':{ 'nodeSpacing': 50, 'padding':  10, 'rankSpacing': 50}}}%%
-    Start([🚀 Start Project]) --> Step1
-    
-    Step1[1. CONSTITUTE 
-    Define Project Vision
-    Vision Statement
-    Core Objectives
-    Target Audience]
-    Step2[2. SPECIFY
-    Detailed Requirements
-    Functional Requirements
-    Technical Architecture
-    Data Models]
-    Step3[3. CLARIFY
-    Resolve Ambiguities
-    Ask Questions
-    Make Decisions
-    Document Tradeoffs]
-    Step4[4. PLAN
-    Create Implementation Plan
-    Architecture Design
-    Development Phases
-    Tech Stack Selection]
-    Step5[5. TASKS
-    Break Down Work
-    Actionable Tasks
-    Acceptance Criteria
-    Time Estimates]
-    Step6[6. ANALYZE
-    Evaluate & Validate
-    Feasibility Check
-    Risk Assessment
-    Gap Analysis]
-    Step7[7. IMPLEMENT
-    Build the Solution
-    Execute Tasks
-    Write Code
-    Test & Deploy]
-    
-    Complete([✅ Project Complete])
-    
-    Step1 --> Step2
-    Step2 --> Step3
-    Step3 --> Step4
-    Step4 --> Step5
-    Step5 --> Step6
-    Step6 --> Decision{Analysis <br> Approved?}
-    
-    Decision -->|Yes| Step7
-    Decision -->|No - Refine| Iterate[📝 Refine Approach]
-    Iterate --> Step4
-    
-    Step7 --> Complete
-    
-    classDef stepClass fill:#4A90E2,stroke:#2E5C8A,stroke-width:3px,color:#fff
-    classDef startEnd fill:#27AE60,stroke:#1E8449,stroke-width:3px,color:#fff
-    classDef decision fill:#E74C3C,stroke:#C0392B,stroke-width:3px,color:#fff
-    classDef iterate fill:#F39C12,stroke:#D68910,stroke-width:3px,color:#fff
-    
-    class Step1,Step2,Step3,Step4,Step5,Step6,Step7 stepClass
-    class Start,Complete startEnd
-    class Decision decision
-    class Iterate iterate
-          </div>
 
           <h2>Workflow Sequence</h2>
           <div class="mermaid">
@@ -705,9 +1120,9 @@ sequenceDiagram
           </div>
 
           <div class="callout">
-            <strong>Key Workflow Insights:</strong>
+            <strong>Key Workflow Insights</strong>
             <ul>
-              <li><strong>Sequential Flow:</strong> Each step builds upon the previous one, ensuring comprehensive project planning</li>
+              <li><b>Sequential Flow:</b> Each step builds upon the previous one, ensuring comprehensive project planning</li>
               <li><strong>Validation Gate:</strong> The ANALYZE step includes a decision point to ensure quality before implementation</li>
               <li><strong>Iterative Refinement:</strong> If analysis reveals issues, the workflow loops back to PLAN for adjustments</li>
               <li><strong>Clear Deliverables:</strong> Each step has specific outputs that feed into subsequent stages</li>
@@ -722,6 +1137,7 @@ sequenceDiagram
           <h2>Project Structure Diagram</h2>
           <div class="mermaid">
 flowchart LR
+%%{init: {'themeVariables': { 'fontFamily': 'Segoe UI'}}}%%
     subgraph **project/**
         GH[**.github/**]
         SPECIFY[**.specify/**]
@@ -733,7 +1149,15 @@ flowchart LR
     AGENTS -->|Workflow Phase Agents| AGENT_FILES
     PROMPTS -->|Prompt Templates| PROMPT_FILES
 
-    AGENT_FILES["speckit.constitution.agent.md <br> speckit.specify.agent.md <br> speckit.clarify.agent.md <br> speckit.plan.agent.md <br> speckit.tasks.agent.md <br> speckit.analyze.agent.md <br> speckit.implement.agent.md <br> speckit.checklist.agent.md <br> speckit.taskstoissues.agent.md"]
+    AGENT_FILES["speckit.constitution.agent.md
+    speckit.specify.agent.md
+    speckit.clarify.agent.md
+    speckit.plan.agent.md
+    speckit.tasks.agent.md
+    speckit.analyze.agent.md
+    speckit.implement.agent.md
+    speckit.checklist.agent.md
+    speckit.taskstoissues.agent.md"]
     PROMPT_FILES["speckit.constitution.prompt.md <br> speckit.specify.prompt.md <br> speckit.clarify.prompt.md <br> speckit.plan.prompt.md <br> speckit.tasks.prompt.md <br>  speckit.analyze.prompt.md <br>  speckit.implement.prompt.md <br> speckit.checklist.prompt.md <br> speckit.taskstoissues.prompt.md"]
 
     SPECIFY --> MEMORY[**memory/**]
@@ -742,8 +1166,16 @@ flowchart LR
 
     MEMORY --> CONSTITUTION[constitution.md]
     SCRIPTS --> POWERSHELL[**powershell/**]
-    POWERSHELL --> PS_FILES["check-prerequisites.ps1 <br> common.ps1 <br> create-new-feature.ps1 <br> setup-plan.ps1 <br> update-agent-context.ps1"]
-    TEMPLATES --> TEMPLATE_FILES["agent-file-template.md <br> checklist-template.md <br> plan-template.md <br> spec-template.md <br> tasks-template.md"]
+    POWERSHELL --> PS_FILES["check-prerequisites.ps1
+    common.ps1
+    create-new-feature.ps1
+    setup-plan.ps1
+    update-agent-context.ps1"]
+    TEMPLATES --> TEMPLATE_FILES["agent-file-template.md
+    checklist-template.md
+    plan-template.md
+    spec-template.md
+    tasks-template.md"]
 
     VSCODE --> SETTINGS[settings.json]
 
@@ -752,206 +1184,80 @@ flowchart LR
     class GH,SPECIFY,VSCODE,AGENTS,PROMPTS,MEMORY,SCRIPTS,TEMPLATES,POWERSHELL folder;
     class AGENT_FILES,PROMPT_FILES,CONSTITUTION,PS_FILES,TEMPLATE_FILES,SETTINGS file;
           </div>
-          <table class="table table-striped">
+            <table class="table table-striped">
             <thead>
               <tr>
-                <th>Artifact</th>
-                <th>Location</th>
-                <th>Source</th>
-                <th>Purpose</th>
+              <th>Artifact</th>
+              <th>Location</th>
+              <th>Source</th>
+              <th>Purpose</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Constitution</strong></td>
-                <td><code>constitution/Constitution.md</code></td>
-                <td>You create manually</td>
-                <td>Sets non-negotiables, coding standards, quality bars</td>
+              <td><strong>Constitution</strong></td>
+              <td><code>.specify/memory/constitution.md</code></td>
+              <td>Generated by <code>/speckit.constitution</code></td>
+              <td>Sets project vision, non-negotiables, coding standards, quality bars</td>
               </tr>
               <tr>
-                <td><strong>Specifications</strong></td>
-                <td><code>specs/*.md</code></td>
-                <td>You create manually</td>
-                <td>Describes <em>what</em> to build in natural language</td>
+              <td><strong>Specifications</strong></td>
+              <td><code>.specs/**/spec.md</code></td>
+              <td>Generated by <code>/speckit.specify</code></td>
+              <td>Describes <em>what</em> to build in natural language with detailed requirements</td>
               </tr>
               <tr>
-                <td><strong>Agent Definitions</strong></td>
-                <td><code>.github/agents/*.agent.md</code></td>
-                <td>Auto-generated by CLI</td>
-                <td>9 files defining AI assistant behavior for each workflow phase</td>
+              <td><strong>Agent Definitions</strong></td>
+              <td><code>.github/agents/*.agent.md</code></td>
+              <td>Auto-generated by CLI</td>
+              <td>9 files defining AI assistant behavior for each workflow phase</td>
               </tr>
               <tr>
-                <td><strong>Prompts</strong></td>
-                <td><code>.github/prompts/*.prompt.md</code></td>
-                <td>Auto-generated by CLI</td>
-                <td>9 files containing instructions passed to AI assistants</td>
+              <td><strong>Prompts</strong></td>
+              <td><code>.github/prompts/*.prompt.md</code></td>
+              <td>Auto-generated by CLI</td>
+              <td>9 files containing instructions passed to AI assistants</td>
               </tr>
               <tr>
-                <td><strong>Templates</strong></td>
-                <td><code>.specify/templates/*.md</code></td>
-                <td>Auto-generated by CLI</td>
-                <td>5 templates ensuring consistent format across artifacts</td>
+              <td><strong>Templates</strong></td>
+              <td><code>.specify/templates/*.md</code></td>
+              <td>Auto-generated by CLI</td>
+              <td>5 templates ensuring consistent format across artifacts</td>
               </tr>
               <tr>
-                <td><strong>Clarifications</strong></td>
-                <td><code>clarifications/*.md</code></td>
-                <td>Generated by <code>/speckit.clarify</code></td>
-                <td>Captures Q&A between AI agents and stakeholders</td>
+              <td><strong>Clarifications</strong></td>
+              <td><code>.specs/**/clarifications/*.md</code></td>
+              <td>Generated by <code>/speckit.clarify</code></td>
+              <td>Captures Q&A between AI agents and stakeholders</td>
               </tr>
               <tr>
-                <td><strong>Plan</strong></td>
-                <td><code>plan/*.md</code></td>
-                <td>Generated by <code>/speckit.plan</code></td>
-                <td>Technical design: architecture, data models, APIs</td>
+              <td><strong>Plan</strong></td>
+              <td><code>.specs/**/plan.md</code></td>
+              <td>Generated by <code>/speckit.plan</code></td>
+              <td>Technical design: architecture, data models, APIs, implementation phases</td>
               </tr>
               <tr>
-                <td><strong>Tasks</strong></td>
-                <td><code>tasks/*.md</code></td>
-                <td>Generated by <code>/speckit.tasks</code></td>
-                <td>Granular implementation steps with acceptance criteria</td>
+              <td><strong>Tasks</strong></td>
+              <td><code>.specs/**/tasks.md</code></td>
+              <td>Generated by <code>/speckit.tasks</code></td>
+              <td>Granular implementation steps with acceptance criteria and estimates</td>
               </tr>
               <tr>
-                <td><strong>Code</strong></td>
-                <td><code>src/**</code></td>
-                <td>Generated by <code>/speckit.implement</code></td>
-                <td>Implementation tied back to specs via comments</td>
+              <td><strong>Code</strong></td>
+              <td><code>src/**</code></td>
+              <td>Generated by <code>/speckit.implement</code></td>
+              <td>Implementation tied back to specs via comments and traceability</td>
               </tr>
             </tbody>
-          </table>          
+            </table>
         </section>
 
-        <section id="installation" role="article">
-          <h1>Installation</h1>
-          <span class="badge">setup, prerequisites</span>          
-          <h2>Prerequisites</h2>
-          <ul>
-            <li>Python 3.11+ (Python 3.8+ minimum)</li>
-            <li>Git 2.20+</li>
-            <li>uv package manager (extremely fast Python package manager)</li>
-            <li>Supported AI coding agent</li>
-            <li>VS Code or Cursor (recommended)</li>
-          </ul>
+        <section id="live-demo" role="article">
+          <h1>Live Demo: Building a TODO Application</h1>
+          <span class="badge">todo, green field engineering, walkthrough</span>
+          <p>This comprehensive guide demonstrates the complete SpecKit workflow from initial concept to implementation, using a <strong>ToDo Application</strong> as our live demo project.</p>
 
-          <h3>Install uv (Windows PowerShell)</h3>
-          <pre><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code></pre>
-
-          <h2>Option 1: Persistent Installation (Recommended)</h2>
-          <pre><code># Install globally with uv
-uv tool install specify-cli --from git+https://github.com/github/spec-kit.git --native-tls
-
-# Verify installation
-specify version
-
-# Check system requirements
-specify check</code></pre>
-
-          <h2>Option 2: One-Time Usage</h2>
-          <pre><code># Run without installing
-uvx --from git+https://github.com/github/spec-kit.git specify init my-project</code></pre>
-
-          <h2>Initialize a Project</h2>
-          <pre><code># Initialize with GitHub Copilot
-specify init demo-project --ai copilot
-
-# Or with Claude
-specify init demo-project --ai claude
-
-# Initialize in current directory
-specify init . --ai copilot
-# or
-specify init --here --ai copilot
-
-# Skip git initialization
-specify init demo-project --ai copilot --no-git
-
-# Enable debug output
-specify init demo-project --ai copilot --debug</code></pre>
-        </section>
-
-        <section id="supported-agents" role="article">
-          <h1>Supported AI Agents <span class="badge">copilot, claude, cursor</span></h1>
-          <p>SpecKit is designed to work seamlessly with multiple AI coding assistants, providing flexibility and choice in your development workflow.</p>
-          
-          <h2>Primary Supported Agents</h2>
-          <table class="table table-striped">
-            <thead>
-              <tr>
-                <th>Agent</th>
-                <th>Provider</th>
-                <th>Integration</th>
-                <th>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>GitHub Copilot</strong></td>
-                <td>GitHub / Microsoft</td>
-                <td>Native</td>
-                <td>Full workflow support, recommended for VS Code</td>
-              </tr>
-              <tr>
-                <td><strong>Claude Code</strong></td>
-                <td>Anthropic</td>
-                <td>Native</td>
-                <td>Advanced reasoning capabilities</td>
-              </tr>
-              <tr>
-                <td><strong>Cursor</strong></td>
-                <td>Cursor AI</td>
-                <td>Native</td>
-                <td>Built-in AI-first IDE experience</td>
-              </tr>
-              <tr>
-                <td><strong>Windsurf</strong></td>
-                <td>Codeium</td>
-                <td>Supported</td>
-                <td>Multi-file context support</td>
-              </tr>
-              <tr>
-                <td><strong>Gemini CLI</strong></td>
-                <td>Google</td>
-                <td>Supported</td>
-                <td>Command-line integration</td>
-              </tr>
-              <tr>
-                <td><strong>Qoder CLI</strong></td>
-                <td>Alibaba</td>
-                <td>Supported</td>
-                <td>CLI-based workflow</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <h2>Configuration</h2>
-          <p>Specify your preferred AI agent during initialization:</p>
-          <pre><code># GitHub Copilot
-specify init my-project --ai copilot
-
-# Claude
-specify init my-project --ai claude
-
-# Cursor
-specify init my-project --ai cursor</code></pre>
-
-          <h2>Agent-Specific Features</h2>
-          <ul>
-            <li>🎯 <strong>Context Awareness</strong>: All agents receive project structure and artifact state</li>
-            <li>🔄 <strong>Workflow Continuity</strong>: Agents maintain conversation history across sessions</li>
-            <li>📝 <strong>Spec Interpretation</strong>: Natural language specs translated into actionable tasks</li>
-            <li>✅ <strong>Validation Support</strong>: Automated testing and verification workflows</li>
-          </ul>
-
-          <div class="callout">
-            <strong>💡 Tip:</strong> You can switch agents mid-project by updating your configuration. All artifacts remain compatible across agents.
-          </div>
-        </section>
-
-        <section id="demo-working-session" role="article">
-          <h1>Demo - Working Session: Building a ToDo Web API</h1>
-          <span class="badge">todo, example, walkthrough</span>
-          <p>This comprehensive guide demonstrates the complete SpecKit workflow from initial concept to implementation, using a <strong>ToDo Web API with Cosmos DB</strong> storage as our example project.</p>
-
-          <h2>Overview of SpecKit Commands</h2>
+          <h2>SpecKit Commands</h2>
           <p>SpecKit provides a structured approach to software development through seven key commands:</p>
           <ol>
             <li><strong>constitute</strong> - Define the initial project concept and goals</li>
@@ -961,12 +1267,10 @@ specify init my-project --ai cursor</code></pre>
             <li><strong>tasks</strong> - Break down the plan into actionable tasks</li>
             <li><strong>analyze</strong> - Evaluate the plan for feasibility and completeness</li>
             <li><strong>implement</strong> - Execute the tasks and build the solution</li>
-          </ol>
-
-          
+          </ol>          
 
           <h2>Step 1: CONSTITUTE - Define the Project</h2>
-          <h3>Command: <code>/speckit.constitute</code></h3>
+          <h3>Command: <code>/speckit.constitution</code></h3>
           <p><strong>Purpose:</strong> Establish the foundational concept and high-level goals for the project.</p>
           
           <h4>Guidelines:</h4>
@@ -974,18 +1278,24 @@ specify init my-project --ai cursor</code></pre>
             <li>Focus on the core idea and objectives</li>
             <li>Highlight key features and benefits</li>
             <li>Define the target audience and success criteria</li>
-            <li>Avoid technical jargon at this stage</li>
+            <li>Optionally provide Technology Choices at this stage</li>
             <li>Prepare for detailed specification in the next phase</li>
             <li>Output a structured constitution document</li>
           </ul>
 
           <h4>Input:</h4>
           <div class="callout">
-            I want to <strong>build a ToDo Web API</strong> that provides RESTful endpoints for managing tasks, including features for creating, reading, updating, and deleting tasks. The API should use a cloud-based database for reliable data storage and be designed for easy integration with web and mobile clients.
+            /speckit.constitution Create principles focused on 
+- 1. API-First Architecture
+- 2. Cloud-Native Design
+- 3. Test-Driven Development
+- 4. Security by Design
+- 5. Observability & Monitoring  
+and Technology Choices
           </div>
 
           <h4>SpecKit Output:</h4>
-          <pre><code>In demo-project
+          <pre><code>In todoapp
 
 .specify/memory/constitution.md</code></pre>
 
@@ -1004,7 +1314,7 @@ specify init my-project --ai cursor</code></pre>
 
           <h4>Input:</h4>
           <div class="callout">
-            Transform the project constitution for the ToDo Web API into a comprehensive technical specification.
+            /speckit.specify Build a feature for creating and managing todo items
           </div>
 
           <p><strong>Optional additions:</strong></p>
@@ -1017,11 +1327,9 @@ specify init my-project --ai cursor</code></pre>
           </ul>
 
           <h4>SpecKit Output:</h4>
-          <pre><code>In demo-project
+          <pre><code>In ToDoApp Project
 
-.specs\001-todo-api-core\
-.specs\001-todo-api-core\checklists\requirements.md
-.specs\001-todo-api-core\spec.md</code></pre>
+specs\001-todo-management\spec.md</code></pre>
 
           <h2>Step 3: CLARIFY - Resolve Ambiguities</h2>
           <h3>Command: <code>/speckit.clarify</code></h3>
@@ -1060,7 +1368,7 @@ specify init my-project --ai cursor</code></pre>
 
           <h4>Input:</h4>
           <div class="callout">
-            Develop a detailed implementation plan for the ToDo Web API project based on the finalized specifications.
+            /speckit.plan Create an implementation plan for the todo management app using .NET 8 ASP.NET Core Web API with Azure Cosmos DB for NoSQL. Include Architecture, Database, Implementation Details, Testing, Infrastructue etc along with plan.
           </div>
 
           <p><strong>Good to include Technical Details here:</strong></p>
@@ -1074,14 +1382,13 @@ specify init my-project --ai cursor</code></pre>
           </ul>
 
           <h4>SpecKit Output:</h4>
-          <pre><code>In demo-project
+          <pre><code>In ToDoApp Project
 
-.specs\001-todo-api-implementation\ARCHITECTURE.md
-.specs\001-todo-api-implementation\plan.md
-.specs\001-todo-api-implementation\contracts\openapi.yaml
-.specs\001-todo-api-implementation\data-model.md
-.specs\001-todo-api-implementation\quickstart.md</code></pre>
-
+specs\master\ARCHITECTURE.md
+specs\master\plan.md
+specs\master\contracts\openapi.yaml
+specs\master\data-model.md
+specs\master\quickstart.md</code></pre>
           <h2>Step 5: TASKS - Break Down Into Actionable Items</h2>
           <h3>Command: <code>/speckit.tasks</code></h3>
           <p><strong>Purpose:</strong> Decompose the project plan into specific, manageable tasks with criteria and estimates.</p>
@@ -1156,23 +1463,17 @@ specify init my-project --ai cursor</code></pre>
 
           <h4>Input:</h4>
           <div class="callout">
-            Execute the implementation of the ToDo Web API project based on the approved plan and task list. Follow the defined tasks, ensuring each is completed according to its acceptance criteria. Maintain high code quality and best practices throughout development. Document progress, challenges, and any deviations from the original plan. Prepare the final deliverables, including the working application, tests, and documentation, ready for deployment and handoff.
+            Execute the implementation of the ToDo Application project based on the approved plan and task list. Follow the defined tasks, ensuring each is completed according to its acceptance criteria. Maintain high code quality and best practices throughout development. Document progress, challenges, and any deviations from the original plan. Prepare the final deliverables, including the working application, tests, and documentation, ready for deployment and handoff.
           </div>
 
           <h4>SpecKit Output:</h4>
-          <pre><code>In demo-project
-
-./specs/001-todo-api-core/DELIVERY_SUMMARY.md
-./specs/001-todo-api-core/IMPLEMENTATION_CHECKLIST.md
-./specs/001-todo-api-core/IMPLEMENTATION_PLAN.md
-./specs/001-todo-api-core/IMPLEMENTATION_READINESS.md
-./specs/001-todo-api-core/IMPLEMENTATION_STATUS.md
-./specs/001-todo-api-core/PROJECT_INDEX.md
-./specs/001-todo-api-core/STATUS.md
-src/TodoApi/</code></pre>
+          <pre><code>In ToDoApp Project
+src/TodoManagement.Api/*
+src/tests/*
+</code></pre>
 
           <h2>Key Takeaways</h2>
-          <div class="callout">
+          <div>
             <ul>
               <li>✅ <strong>SpecKit provides structure</strong> to complex software projects</li>
               <li>✅ <strong>Each command builds upon the previous</strong> - constitution informs specification, specification informs planning, etc.</li>
@@ -1182,62 +1483,6 @@ src/TodoApi/</code></pre>
               <li>✅ <strong>.NET 8 and Cosmos DB</strong> provide a modern, performant tech stack</li>
             </ul>
           </div>
-
-          <h2>Quick Reference Table</h2>
-          <table class="table table-striped">
-            <thead>
-              <tr>
-                <th>Step</th>
-                <th>Command</th>
-                <th>Purpose</th>
-                <th>Output Location</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1. CONSTITUTE</td>
-                <td><code>/speckit.constitute</code></td>
-                <td>Define project vision and goals</td>
-                <td><code>.specify/memory/constitution.md</code></td>
-              </tr>
-              <tr>
-                <td>2. SPECIFY</td>
-                <td><code>/speckit.specify</code></td>
-                <td>Create detailed specifications</td>
-                <td><code>.specs\001-todo-api-core\</code></td>
-              </tr>
-              <tr>
-                <td>3. CLARIFY</td>
-                <td><code>/speckit.clarify</code></td>
-                <td>Resolve ambiguities and questions</td>
-                <td>NA</td>
-              </tr>
-              <tr>
-                <td>4. PLAN</td>
-                <td><code>/speckit.plan</code></td>
-                <td>Create overall project plan</td>
-                <td><code>.specs\001-todo-api-implementation\</code></td>
-              </tr>
-              <tr>
-                <td>5. TASKS</td>
-                <td><code>/speckit.tasks</code></td>
-                <td>Break down into actionable tasks</td>
-                <td><code>.specs\001-todo-api-core\tasks.md</code></td>
-              </tr>
-              <tr>
-                <td>6. ANALYZE</td>
-                <td><code>/speckit.analyze</code></td>
-                <td>Evaluate plan for feasibility and risks</td>
-                <td><code>.specs\001-todo-api-core\ANALYSIS_REPORT.md</code></td>
-              </tr>
-              <tr>
-                <td>7. IMPLEMENT</td>
-                <td><code>/speckit.implement</code></td>
-                <td>Execute tasks and build solution</td>
-                <td><code>src/TodoApi/</code></td>
-              </tr>
-            </tbody>
-          </table>
 
           <h2>Next Steps</h2>
           <ol>
@@ -1259,7 +1504,7 @@ src/TodoApi/</code></pre>
           <span class="badge">docs, community</span>
           
           <h2>Official Resources</h2>
-          <ul>
+          <ul class="list-style-none">
             <li>🌐 <a href="https://github.com/github/spec-kit" target="_blank">GitHub Repository</a></li>
             <li>🏠 <a href="https://speckit.org/" target="_blank">Official Website</a></li>
             <li>📺 <a href="https://www.youtube.com/watch?v=a9eR1xsfvHg" target="_blank">Video Overview</a></li>
@@ -1281,7 +1526,7 @@ src/TodoApi/</code></pre>
           </div>
 
           <h2>Getting Help</h2>
-          <ul>
+          <ul class="list-style-none">
             <li>🐛 <a href="https://github.com/github/spec-kit/issues/new" target="_blank">Report Issues</a></li>
             <li>💡 <a href="https://github.com/github/spec-kit/discussions" target="_blank">Ask Questions</a></li>
             <li>📧 <a href="https://github.com/github/spec-kit/blob/main/SUPPORT.md" target="_blank">Support Guide</a></li>
@@ -1293,8 +1538,8 @@ src/TodoApi/</code></pre>
     
     <nav class="controls" role="navigation" aria-label="Pagination">
       <div class="btn-group" role="group">
-        <button class="btn btn-outline-secondary btn-sm" id="prevBtn" title="Previous" aria-label="Previous concept">◀</button>
-        <button class="btn btn-outline-secondary btn-sm" id="nextBtn" title="Next" aria-label="Next concept">▶</button>
+        <button class="btn btn-outline-info btn-sm" id="prevBtn" title="Previous" aria-label="Previous concept">&nbsp;&lt;&nbsp;</button>
+        <button class="btn btn-outline-info btn-sm" id="nextBtn" title="Next" aria-label="Next concept">&nbsp;&gt;&nbsp;</button>
       </div>
     </nav>
   </div>  <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarLabel">
@@ -1320,10 +1565,10 @@ src/TodoApi/</code></pre>
       { id: "what-is-speckit", title: "What is SpecKit?", tags: ["intro", "overview"] },
       { id: "spec-driven-dev", title: "Spec-Driven Development", tags: ["philosophy", "methodology"] },
       { id: "architecture", title: "Architecture", tags: ["cli", "agents", "workflow"] },
+      { id: "installation", title: "Installation", tags: ["setup", "prerequisites"] },
       { id: "workflow", title: "Development Workflow", tags: ["process", "steps"] },
       { id: "artifacts", title: "Artifact Lifecycle", tags: ["files", "structure"] },
-      { id: "installation", title: "Installation", tags: ["setup", "prerequisites"] },
-      { id: "demo-working-session", title: "Demo - Working Session", tags: ["todo", "example", "walkthrough"] },
+      { id: "live-demo", title: "Live Demo - TODO App", tags: ["todo", "example", "walkthrough"] },
       { id: "resources", title: "Resources", tags: ["docs", "community"] }
     ];
 
@@ -1491,19 +1736,6 @@ src/TodoApi/</code></pre>
       openSidebar();
     });
 
-    // Theme toggle
-    els.themeToggle.addEventListener('click', async () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'light';
-      const next = current === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', next);
-      els.themeToggle.textContent = next === 'light' ? '🌗' : '🌙';
-      try { localStorage.setItem('concepts-theme', next); } catch {}
-      
-      // Re-render Mermaid diagrams with new theme
-      if (window.rerenderMermaid) {
-        await window.rerenderMermaid();
-      }
-    });
     // Restore theme
     (function(){
       try {
