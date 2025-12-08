@@ -26,22 +26,6 @@
       --shadow-lg: 0 10px 20px rgba(0,0,0,0.12), 0 6px 6px rgba(0,0,0,0.08);
       --gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
     }
-    [data-theme="dark"]{
-      --bg: #0b1220;
-      --fg: #e5e7eb;
-      --muted: #9ca3af;
-      --accent: #60a5fa;
-      --accent-light: #1e3a8a;
-      --border: #1f2937;
-      --sidebar-bg: #0f172a;
-      --sidebar-fg: #e5e7eb;
-      --code-bg: linear-gradient(90deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.12) 100%);
-      --focus: #34d399;
-      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
-      --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
-      --shadow-lg: 0 10px 15px rgba(0,0,0,0.4);
-      --gradient: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
-    }
     
     /* Apply theme colors to Bootstrap elements */
     body { background-color: var(--bg); color: var(--fg); }
@@ -51,19 +35,12 @@
       filter: invert(1);
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2896, 165, 250, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
-    [data-theme="dark"] .navbar { background-color: var(--sidebar-bg) !important; }
-    [data-theme="dark"] .navbar-brand { color: var(--accent) !important; }
-    [data-theme="dark"] .navbar-toggler-icon { 
-      filter: invert(0);
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-    }
     
     .btn-outline-secondary { border-color: var(--border) !important; color: var(--fg) !important; }
     .btn-outline-secondary:hover { background-color: var(--accent-light) !important; border-color: var(--accent) !important; color: var(--accent) !important; }
     
     /* Sidebar */
     nav.sidebar { background: var(--sidebar-bg); border-right: 1px solid var(--border) !important; overflow-y: auto; box-shadow: 2px 0 8px rgba(0,0,0,0.04); }
-    [data-theme="dark"] nav.sidebar { background: rgba(255, 255, 255, 0.08); border-right-color: rgba(255, 255, 255, 0.2) !important; }
     
     .menu-header {  
       background: var(--sidebar-bg);
@@ -99,30 +76,19 @@
       font-size: 1.2rem;
       opacity: 0.7;
     }
-    [data-theme="dark"] .menu-header { 
-      background: transparent;
-      box-shadow: var(--accent) 0 1px 6px; 
-      color: #e5e7eb;
-    }
     
     .toc { list-style: none; padding: 0; margin: 0; }
     .toc li { margin: 0; }
     .list-group-item { background: transparent; border-color: transparent; padding: 0; margin: 0.35rem 0.5rem; border-radius: 0.5rem; }
-    .list-group-item a { color: var(--fg); text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; border-left: 4px solid transparent; padding: 0.75rem 1rem; transition: all 0.2s ease; font-weight: 500; border-radius: 0; }
+    .list-group-item a { color: var(--fg); text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; border-left: 4px solid transparent; padding: 0.6rem 1rem; transition: all 0.2s ease; font-weight: 500; border-radius: 0; }
     .list-group-item a:hover { background: linear-gradient(90deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.12) 100%); border-left-color: var(--accent); color: var(--accent); }
-    [data-theme="dark"] .list-group-item a:hover { background: rgba(96, 165, 250, 0.15); border-left-color: var(--accent); }
     .list-group-item a.active { background: linear-gradient(90deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.12) 100%); color: var(--accent); font-weight: 600; border-left-color: var(--accent); box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2); }
     .list-group-item a.active:hover { background: linear-gradient(90deg, rgba(59, 130, 246, 0.12) 0%, rgba(59, 130, 246, 0.16) 100%); box-shadow: 0 3px 10px rgba(59, 130, 246, 0.3); }
-    [data-theme="dark"] .list-group-item a.active { background: rgba(96, 165, 250, 0.15); color: var(--accent); border-left-color: var(--accent); box-shadow: 0 2px 8px rgba(96, 165, 250, 0.2); }
-    [data-theme="dark"] .list-group-item a.active:hover { background: rgba(96, 165, 250, 0.2); box-shadow: 0 3px 12px rgba(96, 165, 250, 0.3); }
     
     /* Badge styling */
     .badge { font-size: 0.8rem; padding: 0.15rem 0.4rem; background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent); font-weight: 600; border-radius: 0.25rem; font-style: normal; line-height: 1.2; opacity: 0.9; }
-    [data-theme="dark"] .badge { background: rgba(96, 165, 250, 0.2); color: rgba(147, 197, 253, 0.95); border: 1px solid rgba(96, 165, 250, 0.4); }
     .badge { background: var(--accent); color: white; border: none; font-size: 0.6rem; padding: 0.25rem 0.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-top: 0.5rem; margin-right: 0.35rem; }
-    [data-theme="dark"] .badge { background: var(--accent); color: white; }
     .list-group-item a:hover .badge { opacity: 1; background: var(--accent); color: white; }
-    [data-theme="dark"] .list-group-item a:hover .badge { background: rgba(96, 165, 250, 0.3); color: rgba(147, 197, 253, 1); }
     .list-group-item a.active .badge { background: rgba(255, 255, 255, 0.3); color: white; border-color: rgba(255, 255, 255, 0.6); font-weight: 600; opacity: 1; }
         
     /* Content */
@@ -134,6 +100,7 @@
     h1 { font-size: 2rem; font-weight: 700; margin: 1rem 0 0.25rem 0; letter-spacing: -0.5px; color: var(--fg); display: block; border: none; }
     h2 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 0.75rem 0; color: var(--fg); border-bottom: 2px solid var(--accent-light); padding-bottom: 0.5rem; }
     h3 { font-size: 1.1rem; color: var(--accent); font-weight: 600; margin: 1rem 0 0.5rem 0; }
+    h4 { font-size: 0.8rem; color: var(--fg); font-weight: 600; margin: 0.75rem 0 0.4rem 0; }
     p { margin: 1rem 0; line-height: 1.65; color: var(--fg); }
     ul, ol { margin: 1rem 0; padding-left: 2rem; }
     li { margin: 0.5rem 0; color: var(--fg); }
@@ -143,17 +110,13 @@
     pre code { padding: 0; background: transparent; border: none; color: var(--fg); }
     
     .callout { border-left: 5px solid var(--accent); background: var(--accent-light); padding: 1rem 1.2rem; margin: 1.5rem 0; border-radius: 0.5rem; box-shadow: var(--shadow-sm); font-weight: 500; color: var(--fg); }
-    [data-theme="dark"] .callout { background: rgba(96, 165, 250, 0.1); color: var(--fg); }
     
     /* Table styling */
     .table { color: var(--fg); }
     .table thead th { background: var(--accent-light); color: var(--accent); border-color: var(--border); font-weight: 600; }
-    [data-theme="dark"] .table thead th { background: rgba(96, 165, 250, 0.15); color: var(--accent); border-color: var(--border); }
     .table tbody td { border-color: var(--border); }
     .table-striped tbody tr:nth-of-type(odd) { background-color: rgba(0,0,0,0.02); }
-    [data-theme="dark"] .table-striped tbody tr:nth-of-type(odd) { background-color: rgba(255,255,255,0.03); }
     .table-striped tbody tr:hover { background-color: var(--accent-light); }
-    [data-theme="dark"] .table-striped tbody tr:hover { background-color: rgba(96, 165, 250, 0.1); }
     
     /* Controls/Pagination */
     .controls { opacity: 0.4; position: fixed; bottom: 5px; right: 30px; width: auto; z-index: 1000; background: transparent; display: flex; align-items: center; justify-content: center; gap: 0rem; padding: 0; min-height: 40px; }
@@ -179,8 +142,6 @@
     nav.sidebar::-webkit-scrollbar-track { background: transparent; }
     nav.sidebar::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.2); border-radius: 3px; }
     nav.sidebar::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.3); }
-    [data-theme="dark"] nav.sidebar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); }
-    [data-theme="dark"] nav.sidebar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
     
     /* Mermaid Diagrams */
     .mermaid {
@@ -273,12 +234,6 @@
       background: #2563eb;
       transform: scale(1.1);
     }
-    [data-theme="dark"] .zoom-btn {
-      background: var(--accent);
-    }
-    [data-theme="dark"] .zoom-btn:hover {
-      background: #3b82f6;
-    }
 
     /* Modal for diagram zoom */
     .diagram-modal {
@@ -312,9 +267,6 @@
     .diagram-modal-content svg {
       max-width: 100%;
       height: auto;
-    }
-    [data-theme="dark"] .diagram-modal-content {
-      background: #0f172a;
     }
     .modal-close {
       position: fixed;
@@ -393,10 +345,10 @@
     html, body { height: 100%; margin: 0; }
     #appContainer { display: flex; flex-direction: column; height: calc(100vh - 60px); }
     #mainRow { flex: 1; overflow: hidden; display: flex; }
-    nav.sidebar { overflow-y: auto; max-height: 100%; position: relative; padding-bottom: 50px; }
+    nav.sidebar { overflow-y: auto; max-height: 100%; position: relative; padding-bottom: 0px; }
     #main { overflow: hidden; display: flex; flex-direction: column; height: 100%; -webkit-tap-highlight-color: transparent; outline: none; border: none; }
     #main:focus { outline: none; }
-    .content { overflow-y: auto; flex: 1; width: 100%; min-height: 0; padding: 0rem 1rem 1rem 1rem; }
+    .content { overflow-y: auto; flex: 1; width: 100%; min-height: 0; padding: 0rem 1rem 0rem 1.5rem; }
     
     /* Contact Info */
     .contact-info {
@@ -437,6 +389,114 @@
       list-style: none;
       padding: 0;
       margin: 0;
+    }
+
+    /* JSON Syntax Highlighting */
+    pre code.language-json {
+      display: block;
+      white-space: pre;
+      font-family: 'Cascadia Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+    }
+
+    pre code.language-json .json-key {
+      color: #0451a5;
+      font-weight: 500;
+    }
+
+    pre code.language-json .json-string {
+      color: #a31515;
+    }
+
+    pre code.language-json .json-number {
+      color: #098658;
+    }
+
+    pre code.language-json .json-boolean {
+      color: #0000ff;
+      font-weight: 600;
+    }
+
+    pre code.language-json .json-null {
+      color: #0000ff;
+      font-weight: 600;
+    }
+
+    pre code.language-json .json-punctuation {
+      color: #333;
+    }
+
+    /* SQL Syntax Highlighting */
+    pre code.language-sql {
+      display: block;
+      white-space: pre;
+      font-family: 'Cascadia Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+    }
+
+    pre code.language-sql .sql-keyword {
+      color: #0000ff;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    pre code.language-sql .sql-string {
+      color: #a31515;
+    }
+
+    pre code.language-sql .sql-number {
+      color: #098658;
+    }
+
+    pre code.language-sql .sql-comment {
+      color: #008000;
+      font-style: italic;
+    }
+
+    pre code.language-sql .sql-function {
+      color: #795e26;
+      font-weight: 500;
+    }
+
+    pre code.language-sql .sql-operator {
+      color: #666;
+      font-weight: 500;
+    }
+
+    /* Language Label for Code Blocks */
+    pre[data-language]::before {
+      content: attr(data-language);
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-size: 0.75em;
+      color: #6a737d;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      background: var(--bg);
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.25rem;
+      border: 1px solid var(--border);
+    }
+
+    /* Enhanced pre/code styling for syntax highlighted blocks */
+    pre.syntax-highlighted {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 1.5rem 1rem 1rem 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+      margin: 1rem 0;
+    }
+
+    pre.syntax-highlighted code {
+      background: transparent;
+      padding: 0;
+      border: none;
+      color: var(--fg);
+      font-size: 0.875rem;
+      line-height: 1.6;
     }
   </style>
   <!-- Mermaid.js for diagrams -->
@@ -689,9 +749,9 @@
             <li>🤝 Limited collaboration between humans and AI in development</li>
           </ul>
 
-          
+          <h2>The Paradigm Shift</h2>
+            
           <div class="callout">
-            <p style="font-weight: bold; margin: 0;">The Paradigm Shift</p>
             <p style="color: #dc2626; font-weight: bold; margin: 0;">❌ Old Way: Specifications → Discard → Code → Ship</p>
             <p style="color: #16a34a; font-weight: bold; margin: 0;">✅ New Way: Specifications → Executable → Implementation → Ship</p>
           </div>
@@ -843,6 +903,15 @@ flowchart LR
             <li>Supported AI coding agent</li>
             <li>VS Code or Cursor (recommended)</li>
           </ul>
+
+          <div class="callout">
+            <strong>Version Compatibility:</strong>
+            <ul>
+              <li>CLI Version 0.0.22 is compatible with Template Version 0.0.90</li>
+              <li>Always keep CLI and project templates in sync</li>
+              <li>Check <code>specify check</code> to verify compatibility</li>
+            </ul>
+          </div>
 
           <h3>Install uv (Windows PowerShell)</h3>
           <pre><code><b>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</b></code></pre>
@@ -1035,7 +1104,7 @@ specify init my-project --ai cursor</code></pre>
 
           <h2>Slash Commands</h2>
           <span class="badge">commands, usage</span>
-          <p>After running <code>specify init</code>, your AI coding agent will have access to these slash commands:</p>
+          <p>After running <code>specify init</code>, your AI coding agent will have access to <strong>8 slash commands</strong>:</p>
 
           <h3>Core Commands</h3>
           <table class="table table-striped">
@@ -1096,6 +1165,7 @@ specify init my-project --ai cursor</code></pre>
           <h2>Workflow Sequence</h2>
           <div class="mermaid">
 sequenceDiagram
+  title Developer Workflow
 %%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14', 'fontFamily': 'Segoe UI'}, 'sequence':{ 'actorMargin': 50, 'boxMargin': 10, 'boxTextMargin': 10}}}%%
   participant U as User
   participant C as Specify CLI
@@ -1136,6 +1206,9 @@ sequenceDiagram
           <p>Understanding where SpecKit stores different types of project artifacts:</p>
           <h2>Project Structure Diagram</h2>
           <div class="mermaid">
+---
+title: SpecKit Project Structure
+---
 flowchart LR
 %%{init: {'themeVariables': { 'fontFamily': 'Segoe UI'}}}%%
     subgraph **project/**
@@ -1254,8 +1327,21 @@ flowchart LR
 
         <section id="live-demo" role="article">
           <h1>Live Demo: Building a TODO Application</h1>
-          <span class="badge">todo, green field engineering, walkthrough</span>
+          <span class="badge">todo, greenfield engineering, walkthrough</span>
           <p>This comprehensive guide demonstrates the complete SpecKit workflow from initial concept to implementation, using a <strong>ToDo Application</strong> as our live demo project.</p>
+
+          <h2>Prerequisites for This Demo</h2>
+          <div class="callout">
+            <strong>Before starting, ensure you have:</strong>
+            <ul>
+              <li>✅ SpecKit CLI installed (<code>specify check</code>)</li>
+              <li>✅ Project initialized (<code>specify init todoapp --ai copilot</code>)</li>
+              <li>✅ AI coding assistant configured (GitHub Copilot, Claude, etc.)</li>
+              <li>✅ Git repository initialized</li>
+              <li>✅ .NET 8 SDK installed (for this demo)</li>
+              <li>✅ Azure account with Cosmos DB access (optional for local testing)</li>
+            </ul>
+          </div>
 
           <h2>SpecKit Commands</h2>
           <p>SpecKit provides a structured approach to software development through seven key commands:</p>
@@ -1499,19 +1585,500 @@ src/tests/*
           </div>
         </section>
 
+        <section id="live-demo-enhancements" role="article">
+          <h1>Live Demo - TODO App - Enhancements</h1>
+          <span class="badge">enhancements, brownfield engineering, evolution</span>
+          
+          <p>Now that the TODO App has been built and deployed, let's explore how SpecKit handles brownfield engineering—enhancing and evolving existing applications with new features while maintaining quality and consistency.</p>
+          <strong>Scenario:</strong>
+          <div class="callout">
+             The TODO App is successful and users are requesting new features: priority levels, due dates, categories, and search functionality. We'll use SpecKit to systematically add these enhancements.
+          </div>
+
+          <h2>Brownfield vs. Greenfield Development</h2>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>Greenfield (Previous Demo)</th>
+                <th>Brownfield (This Demo)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Starting Point</strong></td>
+                <td>Empty project, clean slate</td>
+                <td>Existing codebase with established patterns</td>
+              </tr>
+              <tr>
+                <td><strong>Constraints</strong></td>
+                <td>Technology choices, architecture design</td>
+                <td>Must integrate with existing code, maintain backward compatibility</td>
+              </tr>
+              <tr>
+                <td><strong>Risks</strong></td>
+                <td>Wrong architecture choices</td>
+                <td>Breaking existing functionality, technical debt accumulation</td>
+              </tr>
+              <tr>
+                <td><strong>Testing Focus</strong></td>
+                <td>New feature testing</td>
+                <td>Regression testing + new feature testing</td>
+              </tr>
+              <tr>
+                <td><strong>Documentation</strong></td>
+                <td>Create from scratch</td>
+                <td>Update existing docs, migration guides</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>Enhancement Feature: Priority and Due Dates</h2>
+          <p>Let's walk through adding priority levels and due dates to our TODO items using the SpecKit workflow for existing projects.</p>
+
+          <h3>Step 1: Analyze Existing Codebase</h3>
+          <h4>Command: <code>/speckit.analyze</code></h4>
+          <p><strong>Purpose:</strong> Understand the current architecture, data models, and API structure before making changes.</p>
+
+          <h4>Input:</h4>
+          <div class="callout">
+            /speckit.analyze Analyze the existing TODO App codebase. Review the current TodoItem model, API endpoints, data access patterns, and Cosmos DB schema. Identify integration points for adding priority levels (High, Medium, Low) and due dates to TODO items. Consider backward compatibility and migration requirements for existing data.
+          </div>
+
+            <h4>SpecKit Output:</h4>
+            <p>The analysis command reviews your existing codebase and generates a detailed report identifying:</p>
+            <ul>
+            <li>Current data models and their properties</li>
+            <li>Existing API endpoints and their contracts</li>
+            <li>Integration points where changes need to be made</li>
+            <li>Migration considerations for backward compatibility</li>
+            </ul>
+            <div class="callout">
+            <strong>Example Analysis Report:</strong> The TodoItem model currently has Id, Title, IsCompleted, and CreatedAt properties. To add priority and due dates, we'll need to modify TodoItem.cs, update TodoService operations, adjust API DTOs, and add validation logic—all while maintaining backward compatibility with existing data.
+            </div>
+
+          <h3>Step 2: Create Enhancement Specification</h3>
+          <h4>Command: <code>/speckit.specify</code></h4>
+
+          <h4>Input:</h4>
+          <div class="callout">
+            /speckit.specify Create a specification for enhancing the TODO App with priority levels and due dates. The feature should allow users to assign a priority (High, Medium, Low) and optional due date to each TODO item. Ensure backward compatibility with existing TODO items that don't have these fields. Include sorting and filtering capabilities by priority and due date.
+          </div>
+
+
+          <h4>SpecKit Output:</h4>
+          <p>The specification command generates a detailed requirements document that defines the enhancement:</p>
+          <ul>
+          <li>Functional requirements for priority levels and due dates</li>
+          <li>API endpoint modifications and new query parameters</li>
+          <li>Data model changes with validation rules</li>
+          <li>Backward compatibility requirements</li>
+          <li>Success criteria for the enhancement</li>
+          </ul>
+          
+          <pre><code>Generated file:
+    specs/002-priority-due-dates/spec.md
+
+    This specification document includes:
+    - Feature overview and objectives
+    - Detailed functional requirements for priority (High/Medium/Low)
+    - Optional due date field with validation
+    - API enhancements (filtering, sorting, overdue detection)
+    - Backward compatibility guarantees
+    - Non-functional requirements (performance, migration)
+    - Clear success criteria for implementation
+    </code></pre>
+
+          <div class="callout">
+          <strong>Key Output:</strong> A comprehensive specification document that serves as the single source of truth for the enhancement. This document will guide all subsequent phases (clarification, planning, implementation) and ensure alignment between stakeholders and developers.
+          </div>
+
+          <h3>Step 3: Impact Analysis</h3>
+          <h4>Command: <code>/speckit.analyze</code></h4>
+          <p><strong>Purpose:</strong> Perform impact analysis to identify all affected components, potential breaking changes, database migration requirements, API versioning needs, and testing requirements.</p>
+
+          <h4>Input:</h4>
+          <div class="callout">
+            /speckit.analyze Focus on impact analysis: Identify all affected components for adding priority and due dates. Assess potential breaking changes, database migration requirements, API versioning needs, testing scope, and deployment strategy. Consider backward compatibility with existing clients and impact on existing TodoItems without these fields.
+          </div>
+
+          <h4>SpecKit Output:</h4>
+            <p>The impact analysis command evaluates all affected components, potential breaking changes, and migration requirements:</p>
+            <ul>
+              <li>Component impact assessment (models, services, controllers, DTOs, tests)</li>
+              <li>Breaking change analysis (risk level and mitigation strategies)</li>
+              <li>Migration strategy for existing data (Cosmos DB schema handling)</li>
+              <li>Testing requirements (regression, integration, performance)</li>
+              <li>Deployment strategy (blue-green deployment approach)</li>
+              <li>Rollback plan for safe recovery if issues arise</li>
+            </ul>
+
+            <div class="callout">
+              <strong>Example Impact Analysis:</strong> Adding priority and due dates is LOW RISK because all changes are additive. Existing TodoItems without these fields will use default values (Medium priority, null due date). No schema migration required in Cosmos DB. Backward compatibility maintained with existing clients. Blue-green deployment ensures safe rollout with quick rollback capability.
+            </div>
+
+          <h3>Step 4: Create Implementation Plan</h3>
+          <h4>Command: <code>/speckit.plan</code></h4>
+
+          <h4>Input:</h4>
+          <div class="callout">
+            Create a detailed implementation plan for adding priority and due dates to the TODO App. Break down the work into phases, identify dependencies, estimate effort, and define acceptance criteria for each task. Include testing strategy and rollback procedures.
+          </div>
+
+          <h4>SpecKit Output:</h4>
+          <p>The plan command generates a detailed, phased implementation approach with tasks, timelines, and dependencies:</p>
+          <ul>
+            <li>Phase 1: Data Model Updates (2-3 hours) - TodoItem enhancements, DTOs, validation</li>
+            <li>Phase 2: Service Layer Updates (3-4 hours) - Filtering, sorting, query optimization</li>
+            <li>Phase 3: API Controller Updates (2-3 hours) - Endpoints, parameters, documentation</li>
+            <li>Phase 4: Testing (3-4 hours) - Unit, integration, and regression tests</li>
+            <li>Phase 5: Documentation (1-2 hours) - API docs, user guides, migration notes</li>
+            <li>Phase 6: Deployment (1 hour) - Staging and production rollout</li>
+          </ul>
+
+          <div class="callout">
+            <strong>Total Estimated Effort:</strong> 12-17 hours with clear dependencies, acceptance criteria for each task, and risk mitigation strategies. The plan ensures backward compatibility, comprehensive testing, and safe deployment.
+          </div>
+
+          <h3>Step 5: Execute Implementation</h3>
+          <h4>Command: <code>/speckit.implement</code></h4>
+
+          <h4>Input:</h4>
+          <div class="callout">
+            Execute the implementation plan for adding priority and due dates to the TODO App. Follow the defined phases and tasks, ensuring each acceptance criterion is met. Update existing code carefully to maintain backward compatibility. Write comprehensive tests to verify both new features and existing functionality. Document all changes and prepare deployment artifacts.
+            </div>
+
+            <h4>SpecKit Output:</h4>
+            <p>The implement command executes the planned tasks in phases, generating code, tests, and documentation:</p>
+            <pre><code>Generated files in ToDoApp Project:
+
+      src/TodoManagement.Api/Models/Priority.cs
+      src/TodoManagement.Api/Models/TodoItem.cs (updated)
+      src/TodoManagement.Api/DTOs/CreateTodoDto.cs (updated)
+      src/TodoManagement.Api/DTOs/UpdateTodoDto.cs (updated)
+      src/TodoManagement.Api/Services/TodoService.cs (updated)
+      src/TodoManagement.Api/Controllers/TodoController.cs (updated)
+
+      tests/TodoManagement.Tests/Unit/PriorityTests.cs
+      tests/TodoManagement.Tests/Unit/TodoItemValidationTests.cs
+      tests/TodoManagement.Tests/Integration/PriorityFilteringTests.cs
+      tests/TodoManagement.Tests/Integration/DueDateTests.cs
+
+      docs/API.md (updated)
+      docs/MIGRATION.md (new)
+      docs/USER_GUIDE.md (updated)
+
+      ✅ All 127 unit tests passing (98% coverage)
+      ✅ All 34 integration tests passing
+      ✅ Zero regressions detected
+      ✅ API documentation updated
+      ✅ Ready for deployment
+      </code></pre>
+
+            <div class="callout">
+            <strong>Implementation Success:</strong> Priority and due date features fully implemented with comprehensive tests, updated documentation, and backward compatibility maintained. The enhancement is production-ready.
+            </div>
+
+          <h2>Key Brownfield Engineering Practices</h2>
+          <div>
+            <ul>
+              <li>🔍 <strong>Thorough Analysis:</strong> Understand existing architecture before making changes</li>
+              <li>🔄 <strong>Backward Compatibility:</strong> Ensure existing functionality continues to work</li>
+              <li>📊 <strong>Impact Assessment:</strong> Identify all affected components and potential risks</li>
+              <li>🧪 <strong>Regression Testing:</strong> Verify no existing features are broken</li>
+              <li>🎯 <strong>Incremental Changes:</strong> Add features gradually rather than large rewrites</li>
+              <li>📚 <strong>Documentation Updates:</strong> Keep docs in sync with code changes</li>
+              <li>🚀 <strong>Safe Deployment:</strong> Use strategies like blue-green for risk mitigation</li>
+              <li>🔙 <strong>Rollback Plans:</strong> Always have a way to revert changes quickly</li>
+            </ul>
+          </div>
+
+          <h2>Benefits of Using SpecKit for Enhancements</h2>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Benefit</th>
+                <th>Description</th>
+                <th>Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Structured Analysis</strong></td>
+                <td>Forces thorough review of existing code before changes</td>
+                <td>Reduces risk of breaking changes</td>
+              </tr>
+              <tr>
+                <td><strong>Impact Visibility</strong></td>
+                <td>Identifies all affected components upfront</td>
+                <td>Better planning and resource allocation</td>
+              </tr>
+              <tr>
+                <td><strong>Consistent Process</strong></td>
+                <td>Same workflow for greenfield and brownfield projects</td>
+                <td>Team productivity and quality consistency</td>
+              </tr>
+              <tr>
+                <td><strong>Risk Management</strong></td>
+                <td>Early identification of potential issues</td>
+                <td>Fewer production incidents</td>
+              </tr>
+              <tr>
+                <td><strong>Documentation Trail</strong></td>
+                <td>Complete history of enhancement decisions</td>
+                <td>Better knowledge transfer and maintenance</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>Common Brownfield Challenges Addressed</h2>
+          <ol>
+            <li><strong>Technical Debt:</strong> SpecKit's analysis phase helps identify and document existing technical debt that needs addressing</li>
+            <li><strong>Hidden Dependencies:</strong> Impact analysis reveals unexpected component coupling</li>
+            <li><strong>Breaking Changes:</strong> Specification phase explicitly considers backward compatibility requirements</li>
+            <li><strong>Testing Gaps:</strong> Planning phase ensures comprehensive regression and new feature testing</li>
+            <li><strong>Deployment Risks:</strong> Implementation plan includes safe deployment strategies and rollback procedures</li>
+            <li><strong>Knowledge Loss:</strong> Complete documentation trail preserves enhancement rationale for future maintainers</li>
+          </ol>
+
+          <h2>Next Enhancement Ideas</h2>
+          <p>Continue evolving the TODO App using SpecKit for these brownfield scenarios:</p>
+          <ul>
+            <li>🏷️ <strong>Categories/Tags:</strong> Add tag system for organizing todos (multi-value fields)</li>
+            <li>🔔 <strong>Notifications:</strong> Integrate Azure Service Bus for due date reminders</li>
+            <li>👥 <strong>Collaboration:</strong> Add multi-user support with shared todos</li>
+            <li>📱 <strong>Mobile Sync:</strong> Add offline support with conflict resolution</li>
+            <li>🔍 <strong>Search:</strong> Implement full-text search using Azure Cognitive Search</li>
+            <li>📈 <strong>Analytics:</strong> Add Application Insights for usage tracking</li>
+            <li>🔐 <strong>Advanced Security:</strong> Implement row-level security and data encryption</li>
+          </ul>
+
+          <div class="callout">
+            <strong>SpecKit Excellence:</strong> Whether starting fresh (greenfield) or enhancing existing systems (brownfield), SpecKit provides a consistent, rigorous approach that ensures quality, maintainability, and successful delivery! 🎯
+          </div>
+        </section>
+
+        <section id="upgrade" role="article">
+          <h1>SpecKit Upgrade</h1>
+          <span class="badge">maintenance, updates</span>
+          
+          <p>Keep your SpecKit installation up-to-date to access new features, bug fixes, and updated slash commands. This guide covers upgrading both the CLI tool and project files.</p>
+
+          <h2>Quick Reference</h2>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>What to Upgrade</th>
+                <th>Command</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CLI Tool Only</td>
+                <td><code>uv tool install specify-cli --force --from git+https://github.com/github/spec-kit.git</code></td>
+                <td>Get latest CLI features without touching project files</td>
+              </tr>
+              <tr>
+                <td>Project Files</td>
+                <td><code>specify init --here --force --ai &lt;your-agent&gt;</code></td>
+                <td>Update slash commands, templates, and scripts</td>
+              </tr>
+              <tr>
+                <td>Both</td>
+                <td>Run CLI upgrade, then project update</td>
+                <td>Recommended for major version updates</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>Part 1: Upgrade the CLI Tool</h2>
+          <p>The CLI tool (<code>specify</code>) is separate from your project files. Upgrade it to get the latest features and bug fixes.</p>
+
+          <h3>If you installed with <code>uv tool install</code></h3>
+          <pre><code>uv tool install specify-cli --force --from git+https://github.com/github/spec-kit.git</code></pre>
+
+          <h3>If you use one-shot <code>uvx</code> commands</h3>
+          <p>No upgrade needed—<code>uvx</code> always fetches the latest version. Just run your commands as normal:</p>
+          <pre><code>uvx --from git+https://github.com/github/spec-kit.git specify init --here --ai copilot</code></pre>
+
+          <h3>Verify the upgrade</h3>
+          <pre><code>specify check</code></pre>
+          <p>This shows installed tools and confirms the CLI is working.</p>
+
+          <h2>Part 2: Updating Project Files</h2>
+          
+          <h3>What gets updated?</h3>
+          <p>Running <code>specify init --here --force</code> will update:</p>
+          <ul>
+            <li>✅ Slash command files (<code>.claude/commands/</code>, <code>.github/prompts/</code>, etc.)</li>
+            <li>✅ Script files (<code>.specify/scripts/</code>)</li>
+            <li>✅ Template files (<code>.specify/templates/</code>)</li>
+            <li>✅ Shared memory files (<code>.specify/memory/</code>) - ⚠️ See warnings below</li>
+          </ul>
+
+          <h3>What stays safe?</h3>
+          <p>These files are never touched by the upgrade:</p>
+          <ul>
+            <li>✅ Your specifications (<code>specs/001-my-feature/spec.md</code>, etc.) - CONFIRMED SAFE</li>
+            <li>✅ Your implementation plans (<code>specs/001-my-feature/plan.md</code>, <code>tasks.md</code>, etc.) - CONFIRMED SAFE</li>
+            <li>✅ Your source code - CONFIRMED SAFE</li>
+            <li>✅ Your git history - CONFIRMED SAFE</li>
+          </ul>
+          <p>The <code>specs/</code> directory is completely excluded from template packages and will never be modified during upgrades.</p>
+
+          <h3>Update command</h3>
+          <p>Run this inside your project directory:</p>
+          <pre><code>specify init --here --force --ai &lt;your-agent&gt;</code></pre>
+          <p>Replace <code>&lt;your-agent&gt;</code> with your AI assistant (copilot, claude, cursor, etc.)</p>
+
+          <h3>Understanding the <code>--force</code> flag</h3>
+          <p>Without <code>--force</code>, the CLI warns you and asks for confirmation. With <code>--force</code>, it proceeds immediately.</p>
+          <div class="callout">
+            <strong>Important:</strong> Your <code>specs/</code> directory is always safe. The <code>--force</code> flag only affects template files (commands, scripts, templates, memory). Your feature specifications, plans, and tasks in <code>specs/</code> are never included in upgrade packages.
+          </div>
+
+          <h2>⚠️ Important Warnings</h2>
+
+          <h3>1. Constitution file will be overwritten</h3>
+          <p><strong>Known issue:</strong> <code>specify init --here --force</code> currently overwrites <code>.specify/memory/constitution.md</code> with the default template, erasing any customizations.</p>
+          <p><strong>Workaround:</strong></p>
+          <pre><code># 1. Back up your constitution before upgrading
+cp .specify/memory/constitution.md .specify/memory/constitution-backup.md
+
+# 2. Run the upgrade
+specify init --here --force --ai copilot
+
+# 3. Restore your customized constitution
+mv .specify/memory/constitution-backup.md .specify/memory/constitution.md</code></pre>
+          <p>Or use git to restore it:</p>
+          <pre><code># After upgrade, restore from git history
+git restore .specify/memory/constitution.md</code></pre>
+
+          <h3>2. Custom template modifications</h3>
+          <p>If you customized any templates in <code>.specify/templates/</code>, the upgrade will overwrite them. Back them up first:</p>
+          <pre><code># Back up custom templates
+cp -r .specify/templates .specify/templates-backup
+
+# After upgrade, merge your changes back manually</code></pre>
+
+          <h3>3. Duplicate commands warning</h3>
+          <p>If you previously initialized with a different agent (e.g., claude) and now run with a new agent (e.g., copilot), you may get duplicate command files in different directories. Clean up manually if needed:</p>
+          <pre><code># Check for duplicates
+ls .claude/commands/
+ls .github/prompts/
+
+# Remove old agent files if switching permanently
+rm -rf .claude/  # If switching from Claude to Copilot</code></pre>
+
+          <h2>Rolling Back an Upgrade</h2>
+          <p>If an upgrade causes issues, you can rollback to a previous version.</p>
+
+          <h3>Rollback CLI Tool</h3>
+          <pre><code># Install specific version
+uv tool install specify-cli --force --from git+https://github.com/github/spec-kit.git@v0.0.21
+
+# Or reinstall from a specific tag
+uv tool install specify-cli --force --from git+https://github.com/github/spec-kit.git@release-0.0.21</code></pre>
+
+          <h3>Rollback Project Files</h3>
+          <pre><code># Use git to restore previous version
+git restore .github/ .specify/
+
+# Or revert to a specific commit
+git log --oneline -- .github/ .specify/
+git checkout &lt;commit-hash&gt; -- .github/ .specify/</code></pre>
+
+          <div class="callout">
+            <strong>💡 Tip:</strong> Always commit your changes before upgrading so you can easily rollback if needed.
+          </div>
+
+          <h2>Version Compatibility</h2>
+          <p>SpecKit follows semantic versioning for major releases. The CLI and project files are designed to be compatible within the same major version.</p>
+          <div class="callout">
+            <strong>Best practice:</strong> Keep both CLI and project files in sync by upgrading both together during major version changes.
+          </div>
+
+          <h2>Next Steps After Upgrading</h2>
+          <ul>
+            <li><strong>Test new slash commands:</strong> Run <code>/speckit.constitution</code> or another command to verify everything works</li>
+            <li><strong>Review release notes:</strong> Check <a href="https://github.com/github/spec-kit/releases" target="_blank" rel="noopener">GitHub Releases</a> for new features and breaking changes</li>
+            <li><strong>Update workflows:</strong> If new commands were added, update your team's development workflows</li>
+            <li><strong>Check documentation:</strong> Visit <a href="https://github.github.io/spec-kit/" target="_blank" rel="noopener">github.io/spec-kit</a> for updated guides</li>
+          </ul>
+        </section>
+
         <section id="resources" role="article">
           <h1>Resources</h1>
           <span class="badge">docs, community</span>
           
           <h2>Official Resources</h2>
           <ul class="list-style-none">
-            <li>🌐 <a href="https://github.com/github/spec-kit" target="_blank">GitHub Repository</a></li>
-            <li>🏠 <a href="https://speckit.org/" target="_blank">Official Website</a></li>
-            <li>📺 <a href="https://www.youtube.com/watch?v=a9eR1xsfvHg" target="_blank">Video Overview</a></li>
-            <li>📖 <a href="https://github.com/github/spec-kit/blob/main/spec-driven.md" target="_blank">Complete Methodology</a></li>
-            <li>💬 <a href="https://github.com/github/spec-kit/discussions" target="_blank">Community Discussions</a></li>
-            <li>📚 <a href="https://github.github.io/spec-kit/" target="_blank">Documentation</a></li>
+            <li>🌐 <a href="https://github.com/github/spec-kit" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li>🏠 <a href="https://speckit.org/" target="_blank" rel="noopener">Official Website</a></li>
+            <li>📺 <a href="https://www.youtube.com/watch?v=a9eR1xsfvHg" target="_blank" rel="noopener">Video Overview</a></li>
+            <li>📖 <a href="https://github.com/github/spec-kit/blob/main/spec-driven.md" target="_blank" rel="noopener">Complete Methodology</a></li>
+            <li>💬 <a href="https://github.com/github/spec-kit/discussions" target="_blank" rel="noopener">Community Discussions</a></li>
+            <li>📚 <a href="https://github.github.io/spec-kit/" target="_blank" rel="noopener">Documentation</a></li>
           </ul>
+
+          <h2>Learning Resources</h2>
+          <ul class="list-style-none">
+            <li>📺 <a href="https://www.youtube.com/@githubspeckit" target="_blank" rel="noopener">Video Tutorials</a></li>
+            <li>📝 <a href="https://github.com/github/spec-kit/tree/main/examples" target="_blank" rel="noopener">Example Projects</a></li>
+            <li>🎓 <a href="https://github.com/github/spec-kit/wiki" target="_blank" rel="noopener">Best Practices Guide</a></li>
+            <li>🤝 <a href="https://github.com/github/spec-kit/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing Guide</a></li>
+          </ul>
+
+          <h2>Community</h2>
+          <ul class="list-style-none">
+            <li>💬 <a href="https://github.com/github/spec-kit/discussions" target="_blank" rel="noopener">GitHub Discussions</a></li>
+            <li>🐦 <a href="https://twitter.com/githubspeckit" target="_blank" rel="noopener">Twitter Updates</a></li>
+            <li>📧 <a href="mailto:speckit@github.com">Email Support</a></li>
+          </ul>
+
+          <h2>Common Issues & Solutions</h2>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Issue</th>
+                <th>Cause</th>
+                <th>Solution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Command not found</td>
+                <td>Agent files not loaded</td>
+                <td>Run <code>specify init --here --force</code></td>
+              </tr>
+              <tr>
+                <td>AI returns generic response</td>
+                <td>Insufficient context</td>
+                <td>Update constitution, add more spec details</td>
+              </tr>
+              <tr>
+                <td>Plan/tasks incomplete</td>
+                <td>Ambiguous requirements</td>
+                <td>Run <code>/speckit.clarify</code> first</td>
+              </tr>
+              <tr>
+                <td>Implementation fails</td>
+                <td>Missing dependencies</td>
+                <td>Check <code>plan.md</code> prerequisites</td>
+              </tr>
+              <tr>
+                <td>Upgrade overwrites files</td>
+                <td>No backup before upgrade</td>
+                <td>Use git to restore, see rollback section</td>
+              </tr>
+              <tr>
+                <td>Duplicate command files</td>
+                <td>Switching between agents</td>
+                <td>Clean up old agent directories manually</td>
+              </tr>
+            </tbody>
+          </table>
 
           <h2>Key Takeaways</h2>
           <div class="callout">
@@ -1522,14 +2089,24 @@ src/tests/*
               <li><strong>Supports multiple development phases</strong> - greenfield, exploration, brownfield</li>
               <li><strong>Technology independent</strong> - not tied to specific frameworks or languages</li>
               <li><strong>Installation is straightforward</strong> using uv and specify CLI</li>
+              <li><strong>Always backup before upgrades</strong> - constitution and custom templates may be overwritten</li>
+              <li><strong>Use git for version control</strong> - makes rollbacks simple and safe</li>
             </ol>
           </div>
 
           <h2>Getting Help</h2>
           <ul class="list-style-none">
-            <li>🐛 <a href="https://github.com/github/spec-kit/issues/new" target="_blank">Report Issues</a></li>
-            <li>💡 <a href="https://github.com/github/spec-kit/discussions" target="_blank">Ask Questions</a></li>
-            <li>📧 <a href="https://github.com/github/spec-kit/blob/main/SUPPORT.md" target="_blank">Support Guide</a></li>
+            <li>🐛 <a href="https://github.com/github/spec-kit/issues/new" target="_blank" rel="noopener">Report Issues</a></li>
+            <li>💡 <a href="https://github.com/github/spec-kit/discussions" target="_blank" rel="noopener">Ask Questions</a></li>
+            <li>📧 <a href="https://github.com/github/spec-kit/blob/main/SUPPORT.md" target="_blank" rel="noopener">Support Guide</a></li>
+          </ul>
+        </section>
+
+        <section id="close" role="article">
+          <ul class="list-style-none">
+            <li>🐛 <a href="https://github.com/github/spec-kit/issues/new" target="_blank" rel="noopener">Report Issues</a></li>
+            <li>💡 <a href="https://github.com/github/spec-kit/discussions" target="_blank" rel="noopener">Ask Questions</a></li>
+            <li>📧 <a href="https://github.com/github/spec-kit/blob/main/SUPPORT.md" target="_blank" rel="noopener">Support Guide</a></li>
           </ul>
          </section>
         </div>
@@ -1568,7 +2145,9 @@ src/tests/*
       { id: "installation", title: "Installation", tags: ["setup", "prerequisites"] },
       { id: "workflow", title: "Development Workflow", tags: ["process", "steps"] },
       { id: "artifacts", title: "Artifact Lifecycle", tags: ["files", "structure"] },
-      { id: "live-demo", title: "Live Demo - TODO App", tags: ["todo", "example", "walkthrough"] },
+      { id: "live-demo", title: "Demo - TODO App - New", tags: ["todo", "example", "walkthrough", "greenfield"] },
+      { id: "live-demo-enhancements", title: "Demo - TODO App - Enhancements", tags: ["todo", "enhancements", "brownfield", "evolution"] },
+      { id: "upgrade", title: "SpecKit Upgrade", tags: ["maintenance", "updates"] },
       { id: "resources", title: "Resources", tags: ["docs", "community"] }
     ];
 
